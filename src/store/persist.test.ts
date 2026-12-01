@@ -143,7 +143,10 @@ describe('דגשים קבועים', () => {
   it('למאסל-אפ יש דגשים שמוצגים תמיד, לא בסבב', () => {
     const mu = PROGRAM.find(r => r.key === 'B')!.exercises.find(e => e.id === 'b-mu')!;
     expect(mu.cues?.length).toBeGreaterThanOrEqual(3);
-    expect(mu.cues!.some(c => c.includes('שקרית'))).toBe(true);
+    // 'אחיזה שקרית' ירדה ב-1.12: היא דרישה של טבעות ולא של מוט. במקומה
+    // גלגול הכתפיים, שהוא מה שפותר את המעבר על מוט.
+    expect(mu.cues!.some(c => c.includes('שקרית'))).toBe(false);
+    expect(mu.cues!.some(c => c.includes('גלגול כתפיים'))).toBe(true);
     expect(mu.cues!.some(c => c.includes('אגן'))).toBe(true);
   });
 });

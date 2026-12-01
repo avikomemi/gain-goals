@@ -56,18 +56,17 @@ describe('השלב גובר על הבסיס ועל גרסת המיקום', () =>
   const lever = byId('b-lever');
 
   it('השם בתצוגה וביומן הוא שם השלב', () => {
-    expect(exName(mu, 'gym', 0)).toBe('Muscle-Up · 1 · אחיזה שקרית בשיפוע');
-    expect(exName(mu, 'home', 0)).toBe('Muscle-Up · 1 · אחיזה שקרית בשיפוע');   // גם כשיש gym/home
+    expect(exName(mu, 'gym', 0)).toBe('Muscle-Up · 1 · משיכה גבוהה');
+    expect(exName(mu, 'home', 0)).toBe('Muscle-Up · 1 · משיכה גבוהה');   // גם כשיש gym/home
   });
 
   it('מבנה הסטים נלקח מהשלב', () => {
     const s0 = exStruct(mu, 'gym', 0);
-    expect(s0.timeBased).toBe(true);           // אחיזה בשיפוע — שניות
+    expect(s0.timeBased).toBeFalsy();          // משיכה גבוהה — חזרות
     expect(s0.setsDefault).toBe(3);
-    expect(exStruct(mu, 'gym', 1).timeBased).toBe(true);   // אחיזה בתלייה — שניות
-    const s2 = exStruct(mu, 'gym', 2);
-    expect(s2.timeBased).toBeFalsy();          // משיכה גבוהה — חזרות
-    expect(s2.target).toBe('3×3-5');
+    expect(s0.target).toBe('3×3-5');
+    const lever = byId('b-lever');
+    expect(exStruct(lever, 'gym', 0).timeBased).toBe(true);   // אחזקה — שניות
   });
 
   it("timeBased של השלב גובר גם כשהבסיס הוא true", () => {
@@ -98,20 +97,19 @@ describe('השלב הראשון מתאים למי שלא מצליח את התר�
     expect(byId('b-lever').stages![0].name).toContain('Hollow Body');
     expect(byId('b-lever').stages![0].timeBased).toBe(true);
   });
-  it('Muscle-Up מתחיל באחיזה, לא במשיכה', () => {
-    expect(byId('b-mu').stages![0].name).toContain('אחיזה');
-    expect(byId('b-mu').stages![0].timeBased).toBe(true);
+  it('Muscle-Up על מוט מתחיל בגובה המשיכה, לא באחיזה', () => {
+    // ⚠️ 1.12: הסולם נפתח בשני שלבי אחיזה שקרית, ואבי נתקע בהם חודש.
+    // האחיזה השקרית היא דרישה של טבעות — שם הטבעת מסתובבת. על מוט היא
+    // אופציונלית, והמעבר נפתר במשיכה גבוהה ובגלגול כתפיים. שני שלבים
+    // שימשו כשער למשהו שאינו תנאי בכלל.
+    const st = byId('b-mu').stages!;
+    expect(st).toHaveLength(3);
+    expect(st[0].name).toContain('משיכה גבוהה');
+    for (const x of st) expect(x.note, x.name).not.toMatch(/אחיזה שקרית/);
   });
 
-  it('האחיזה מתחילה בשיפוע ורק אחר כך בתלייה', () => {
-    // אבי, 23.11: להחזיק את כל משקל הגוף מההתחלה היה קשה מדי. שלב בלי
-    // ווסת רציף הוא מבחן עובר/נכשל — כאן הזווית היא הווסת, כמו גובה
-    // הרגליים ב-Hollow Body וגובה הירידה ב-Drop lands.
-    const st = byId('b-mu').stages!;
-    expect(st[0].name).toContain('שיפוע');
-    expect(st[1].name).toContain('תלייה');
-    expect(st[0].note).toMatch(/הזווית היא הווסת/);
-    expect(st.length).toBe(5);
+  it('אין יותר שער של אחיזה שקרית בשום שלב', () => {
+    for (const x of byId('b-mu').stages!) expect(x.gate).not.toMatch(/אחיזה/);
   });
 });
 
