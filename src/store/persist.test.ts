@@ -6,7 +6,7 @@ import { hydrate, DB, WorkoutLog } from './store';
 import { nextRoutine } from './adi';
 import { fullReview } from './review';
 import { workoutKcal, workoutMinutes, effortOf } from './effort';
-import { PHYSIO_BACK, routineByKey, routineLabel, PROGRAM, WARMUP_COMMON } from '../data/program';
+import { PHYSIO_BACK, routineByKey, routineLabel, PROGRAM, WARMUP_COMMON, FLEX_SESSION } from '../data/program';
 
 const physio = (date: string): WorkoutLog => ({
   id: `p-${date}`, date, routine: 'P', loc: 'home', stoppedEarly: false, flexDone: true,
@@ -90,14 +90,21 @@ describe('נאמנות למקור', () => {
   const names = (r: typeof A) => r.flexibility.map(f => f.name);
 
   it('בלוק הגב העליון של המקור נמצא באימון A', () => {
-    expect(names(A)).toContain('Bended Half Kneeling Archers');
-    expect(names(A)).toContain('Quadruped T-Spine Rotation');
-    expect(names(A)).toContain('Prayer → Upward Dog');
+    // ב-1.12 בלוק הגמישות של A צומצם לשלושת הקבועים שאבי מבצע, ושלושת
+    // פריטי ה-Thoracic mobility של המקור נכנסו לתוך הפריט הראשון — שם
+    // הם יושבים מבחינה מבנית. לכן הבדיקה על התוכן ולא על שמות הפריטים.
+    const all = [...names(A), ...A.flexibility.map(f => f.dose)].join(' ');
+    expect(all).toMatch(/ארצ'רס|Archers/);
+    expect(all).toMatch(/T-Spine|T-spine/);
+    expect(all).toMatch(/Updog|Upward Dog/);
   });
 
-  it('הירכיים לא ירדו כשהגב העליון חזר', () => {
-    expect(names(A)).toContain('90/90 Hip Switch');
-    expect(names(A)).toContain('Couch Stretch');
+  it('הירכיים עברו לסקשן הגמישות, לא נמחקו', () => {
+    // 90/90 ו-Couch Stretch הם תוספות של האפליקציה ולא של המאמן, ואבי
+    // אינו מבצע אותם בסוף אימון. הם לא אבדו — הם בסקשן העומד בפני עצמו.
+    const flexSession = FLEX_SESSION.exercises.map(e => e.name).join(' ');
+    expect(flexSession).toContain('90/90');
+    expect(flexSession).toContain('Couch Stretch');
   });
 
   it('החימום כולל את שני הפריטים שנשמטו', () => {

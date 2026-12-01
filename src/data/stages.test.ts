@@ -310,10 +310,24 @@ describe('בלוק הגמישות — שלושת הקבועים', () => {
     expect(flex('B')[0].dose).toMatch(/שמאל/);           // יום כתפיים
   });
 
-  it('A לא נגעו בו — הוא בלוק הגב העליון של המקור', () => {
-    const n = flex('A').map(f => f.name);
-    expect(n).toContain('Bended Half Kneeling Archers');
-    expect(n).toContain('Prayer → Upward Dog');
+  it('גם A מותאם — שלושה פריטים, עם בלוק המקור בתוך הראשון', () => {
+    const f = flex('A');
+    expect(f).toHaveLength(3);
+    expect(f[0].name).toContain('פלג גוף עליון');
+    // הזנב של Routine 1 במקור נשמר כלשונו, בתוך הפריט ולא לצידו
+    expect(f[0].dose).toMatch(/ארצ'רס/);
+    expect(f[0].dose).toMatch(/T-Spine/);
+    expect(f[0].dose).toMatch(/Updog/);
+  });
+
+  it('שלושת האימונים חולקים את אותם שלושה, באותו סדר', () => {
+    for (const k of ['A', 'B', 'C'] as const) {
+      const f = flex(k);
+      expect(f, k).toHaveLength(3);
+      expect(f[1].name, k).toContain('ראש לברכיים');
+      expect(f[2].name, k).toContain('רגל ישרה באוויר');
+      expect(f[2].dose, k).toContain('מסיימים בזה');
+    }
   });
 
   it('הפריט האחרון הוא הסיום, בשניהם', () => {
