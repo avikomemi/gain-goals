@@ -1691,3 +1691,20 @@ describe('ארוחת ההמבורגר של אבי', () => {
     expect(r.suspect).toEqual([]);
   });
 });
+
+describe('נס קפה בריסטה', () => {
+  it('"בריסטה" הוא קפה שחור — שם קו מוצר, לא תערובת ממותקת', () => {
+    expect(names('כוס קפה בריסטה')).toEqual(['קפה שחור']);
+    expect(est('כוס קפה בריסטה').total.freeSugar).toBe(0);
+  });
+
+  it('הכיסוי מלא, ולכן זו כבר לא התרעת שווא בתור', () => {
+    const q = [{ date: '2026-12-05', text: 'כוס קפה בריסטה' }] as never;
+    expect(partialMatches(q, foods).some(p => p.text.includes('בריסטה'))).toBe(false);
+  });
+
+  it('נס עם חלב עדיין גובר — השם הארוך לא נבלע', () => {
+    expect(names('נס קפה בחלב')).toEqual(['קפה בחלב']);
+    expect(names('נס קפה')).toEqual(['קפה שחור']);
+  });
+});
