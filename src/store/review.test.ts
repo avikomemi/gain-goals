@@ -149,3 +149,29 @@ describe('פערים מול המקור בסקירה', () => {
     expect(m.status).toBe('bad');
   });
 });
+
+describe('חומצת שתן בסקירה', () => {
+  it('"לא נמדדה" הוא ממצא, לא היעדר שורה', () => {
+    const m = fullReview(hydrate(base), 21).metrics.find(x => x.label === 'חומצת שתן')!;
+    expect(m).toBeTruthy();
+    expect(m.value).toContain('לא נמדדה');
+    expect(m.status).toBe('warn');
+  });
+
+  it('מעל סף הרוויה נצבע אדום', () => {
+    const d = hydrate({ ...base, urate: [{ date: day(10), value: 7.4 }] });
+    expect(fullReview(d, 21).metrics.find(x => x.label === 'חומצת שתן')!.status).toBe('bad');
+  });
+
+  it('ביעד ועדכני — ירוק', () => {
+    const d = hydrate({ ...base, urate: [{ date: day(10), value: 5.2 }] });
+    expect(fullReview(d, 21).metrics.find(x => x.label === 'חומצת שתן')!.status).toBe('good');
+  });
+
+  it('ביעד אבל ישן — מתריע, כי מדידה בת שנה אינה לוח תוצאות', () => {
+    const d = hydrate({ ...base, urate: [{ date: day(400), value: 5.2 }] });
+    const m = fullReview(d, 21).metrics.find(x => x.label === 'חומצת שתן')!;
+    expect(m.status).toBe('warn');
+    expect(m.value).toContain('ישנה');
+  });
+});

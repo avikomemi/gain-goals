@@ -21,6 +21,11 @@ export interface WorkoutLog {
 export interface WeightEntry { date: string; kg: number }
 export interface WaistEntry { date: string; cm: number }
 export interface BpEntry { date: string; sys: number; dia: number }
+// חומצת שתן בדם — לוח התוצאות של הגאוט. בלעדיה אין דרך לדעת אם הטיפול
+// עובד: גבישי המונוסודיום-אוראט נמסים רק כשהרמה מוחזקת מתחת לסף הרוויה
+// לאורך זמן, והיעד הקליני המקובל הוא <6. אין כאן שום ערך מספרי בקוד —
+// הנתונים של אבי יושבים במכשיר שלו בלבד, כמו המשקל ולחץ הדם.
+export interface UrateEntry { date: string; value: number; note?: string }
 export interface Injury { date: string; area: string; level: number; exercise?: string; what: string; note?: string }
 export interface KravLog { date: string; min: number; intensity: 1 | 2 | 3; tags: string[]; note?: string }
 export interface FoodLog { date: string; text: string; photos?: string[] }
@@ -42,6 +47,7 @@ export interface DB {
   weights: WeightEntry[]; waists: WaistEntry[]; workouts: WorkoutLog[];
   injuries: Injury[]; krav: KravLog[]; food: FoodLog[]; reviews: Review[];
   water: WaterDay[]; bp: BpEntry[]; flex: FlexEntry[]; toe: ToeEntry[]; calib: Calib;
+  urate?: UrateEntry[];   // חומצת שתן בדם (mg/dL). היעד: מתחת ל-6.
   orders: { A?: string[]; B?: string[]; C?: string[]; P?: string[]; F?: string[] };
   foods?: FoodItem[]; // מסד תזונה אישי (ערכים פר-100-גרם) — נזרע מ-SEED_FOODS, גדל עם הזמן
   restSec?: number; // ברירת-מחדל גלובלית לזמן מנוחה (שניות) — נפילה לתרגילים שלא הוגדרו פרטנית

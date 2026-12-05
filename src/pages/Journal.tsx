@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { useStore, today, hydrate, WorkoutLog, ExLog } from '../store/store';
 import { hilaReview } from '../store/hila';
 import { estimateFood, mergeFoods, unknownFoods } from '../store/foodDB';
+import { urateStatus, urateLine } from '../store/urate';
 import { getGoals } from '../store/goals';
 import { flexMissing } from '../store/review';
 import MealBuilder from '../components/MealBuilder';
@@ -86,6 +87,7 @@ export default function Journal() {
   };
   const [kg, setKg] = useState('');
   const [cm, setCm] = useState('');
+  const [ua, setUa] = useState('');
   const [sys, setSys] = useState('');
   const [dia, setDia] = useState('');
   const [food, setFood] = useState('');
@@ -254,6 +256,46 @@ export default function Journal() {
             return (
               <div style={{ fontSize: 12, marginTop: 8, color: ok ? 'var(--good)' : elevated ? 'var(--danger)' : 'var(--ink)' }}>
                 אחרון: <b className="num">{last.sys}/{last.dia}</b> ({last.date}) · {ok ? 'ד"ר ארז: מצוין — קורט המלח האטלנטי במים מאושר 🧂' : elevated ? 'ד"ר ארז: מוגבר — מדוד שוב מחר בבוקר במנוחה; אם נשאר כך, בלי קורט מלח ודבר איתי.' : 'תקין. מדידה חוזרת בעוד חודש.'}
+              </div>
+            );
+          })()}
+        </div>
+
+        {/* חומצת שתן — לוח התוצאות של הגאוט. אבי שאל איך מעלימים אותו כליל;
+            התשובה האמיתית היא שהגבישים נמסים רק כשהרמה מוחזקת מתחת לסף
+            לאורך זמן, ובלי מדידה חוזרת אין איך לדעת אם זה קורה. */}
+        <div className="h-sec">🧪 חומצת שתן</div>
+        <div className="card">
+          <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
+            <input inputMode="decimal" placeholder="6.4" value={ua} onChange={e => setUa(e.target.value.replace(/[^0-9.]/g, ''))}
+              style={{ flex: 1, minWidth: 0, textAlign: 'center', background: 'var(--chip)', border: '1px solid var(--line)', borderRadius: 6, padding: '11px 6px', fontSize: 15 }} />
+            <span style={{ color: 'var(--dim)', fontWeight: 700, fontSize: 12 }}>mg/dL</span>
+            <button className="cta" style={{ flex: '0 0 auto', width: 90, whiteSpace: 'nowrap' }} onClick={() => {
+              const v = parseFloat(ua);
+              if (v > 1 && v < 20) {
+                update(d => { d.urate = [...(d.urate || []), { date: today(), value: v }]; return d; });
+                setUa('');
+              } else alert('בדוק את המספר — טווח סביר הוא 2 עד 15.');
+            }}>שמור</button>
+          </div>
+          {(() => {
+            const st = urateStatus(db);
+            if (!st.last) return (
+              <div style={{ fontSize: 12, marginTop: 8, color: 'var(--dim)', lineHeight: 1.55 }}>
+                ד"ר ארז: זה המספר היחיד שאומר אם הטיפול עובד. היעד המקובל הוא מתחת ל-6, והגבישים נמסים רק כשמחזיקים שם לאורך זמן. בלי מדידה חוזרת אין לוח תוצאות.
+              </div>
+            );
+            const color = st.state === 'target' ? 'var(--good)' : st.state === 'near' ? 'var(--acc2)' : 'var(--danger)';
+            const msg = st.state === 'target'
+              ? (st.streak >= 3 ? 'ד"ר ארז: מתחת ליעד וברצף — זה בדיוק המצב שבו המאגר מתרוקן. ממשיכים.' : 'ד"ר ארז: ביעד. מה שקובע הוא כמה זמן מחזיקים שם, לא מדידה אחת.')
+              : st.state === 'near'
+                ? 'ד"ר ארז: מתחת לסף הרוויה אבל מעל היעד — גבישים חדשים פחות נוצרים, הישנים לא נמסים. דבר עם הרופא על המינון.'
+                : 'ד"ר ארז: מעל סף הרוויה. בטווח הזה ממשיכים להיווצר גבישים חדשים. זו שיחה על מינון, לא על תזונה.';
+            return (
+              <div style={{ fontSize: 12, marginTop: 8, lineHeight: 1.55 }}>
+                <span style={{ color, fontWeight: 800 }}>{urateLine(st)}</span>
+                <span style={{ color: 'var(--dim)' }}> · {st.last.date}{st.daysAgo != null && st.daysAgo > 120 ? ` (לפני ${Math.round(st.daysAgo / 30)} חודשים)` : ''}</span>
+                <div style={{ marginTop: 4, color: 'var(--dim)' }}>{msg}</div>
               </div>
             );
           })()}

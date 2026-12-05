@@ -7,6 +7,7 @@ import { getGoals } from './goals';
 import { effortOf } from './effort';
 import { progressSummary } from './progress';
 import { openDeviations } from '../data/source';
+import { urateStatus, urateLine } from './urate';
 
 export interface ReviewMetric { label: string; value: string; target?: string; status: 'good' | 'warn' | 'bad' }
 export interface ReviewFlag { from: string; title: string; body: string; sev: 'red' | 'warn' }
@@ -126,6 +127,19 @@ export function fullReview(db: DB, days = 21): FullReview {
       }];
     })(),
     { label: 'שקילות', value: lastWeight ? `${weights.length} · אחרונה ${lastWeight.kg} ק"ג לפני ${daysSinceWeigh} ימים` : 'אף אחת', target: `${g.weighIns} בשבוע`, status: weighPerWeek >= g.weighIns - 0.5 ? 'good' : weighPerWeek >= 1 ? 'warn' : 'bad' },
+    // חומצת שתן. ד"ר ארז: זה המדד היחיד שאומר אם הגאוט בדרך להיעלם, והוא
+    // מופיע גם כשלא נמדד — כי "לא נמדד" הוא הממצא.
+    ...(() => {
+      const u = urateStatus(db);
+      if (u.state === 'none') return [{ label: 'חומצת שתן', value: 'לא נמדדה מעולם', target: 'מתחת ל-6', status: 'warn' as ReviewMetric['status'] }];
+      const stale = (u.daysAgo ?? 0) > 180;
+      return [{
+        label: 'חומצת שתן',
+        value: urateLine(u) + (stale ? ' · מדידה ישנה' : ''),
+        target: 'מתחת ל-6, לאורך זמן',
+        status: (u.state === 'high' ? 'bad' : u.state === 'near' || stale ? 'warn' : 'good') as ReviewMetric['status'],
+      }];
+    })(),
     { label: 'מותן', value: lastWaist ? `${lastWaist.cm} ס"מ (${lastWaist.date.slice(5).split('-').reverse().join('.')})` : 'לא נמדד', target: 'שבועי', status: waists.length >= weeks - 1 ? 'good' : waists.length ? 'warn' : 'bad' },
     { label: 'מים', value: water.length ? `ממוצע ${waterAvg} מ"ל · ${waterOk}/${water.length} ימים ביעד` : 'לא נרשם', target: `${waterGoal} מ"ל`, status: water.length && waterOk / water.length >= 0.7 ? 'good' : water.length ? 'warn' : 'bad' },
     { label: 'יומן אוכל', value: `${foodDays.length} ימים מתוך ${span}`, target: 'יומי', status: foodDays.length / span >= 0.8 ? 'good' : foodDays.length / span >= 0.4 ? 'warn' : 'bad' },
