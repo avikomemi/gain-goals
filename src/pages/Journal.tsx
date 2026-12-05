@@ -264,7 +264,7 @@ export default function Journal() {
         {/* חומצת שתן — לוח התוצאות של הגאוט. אבי שאל איך מעלימים אותו כליל;
             התשובה האמיתית היא שהגבישים נמסים רק כשהרמה מוחזקת מתחת לסף
             לאורך זמן, ובלי מדידה חוזרת אין איך לדעת אם זה קורה. */}
-        <div className="h-sec">🧪 חומצת שתן</div>
+        <div className="h-sec">🧪 חומצת שתן · מבדיקת דם</div>
         <div className="card">
           <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
             <input inputMode="decimal" placeholder="6.4" value={ua} onChange={e => setUa(e.target.value.replace(/[^0-9.]/g, ''))}
@@ -282,7 +282,7 @@ export default function Journal() {
             const st = urateStatus(db);
             if (!st.last) return (
               <div style={{ fontSize: 12, marginTop: 8, color: 'var(--dim)', lineHeight: 1.55 }}>
-                ד"ר ארז: זה המספר היחיד שאומר אם הטיפול עובד. היעד המקובל הוא מתחת ל-6, והגבישים נמסים רק כשמחזיקים שם לאורך זמן. בלי מדידה חוזרת אין לוח תוצאות.
+                ד"ר ארז: השם מטעה — נמדדת <b>בדם</b> ולא בשתן, כפריט שגרתי בפאנל ביוכימיה. סביר שהמספר כבר מופיע בבדיקה האחרונה שלך. 3-4 פעמים בשנה מספיק: זו נקודת ציון, לא מעקב יומי. היעד מתחת ל-6, והגבישים נמסים רק כשמחזיקים שם לאורך זמן.
               </div>
             );
             const color = st.state === 'target' ? 'var(--good)' : st.state === 'near' ? 'var(--acc2)' : 'var(--danger)';
