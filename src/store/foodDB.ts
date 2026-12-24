@@ -299,6 +299,10 @@ export const SEED_FOODS: FoodItem[] = [
   { id: 'salad', names: ['סלט ירקות', 'סלט', 'ירקות'], per100: [25, 1, 5, 0.2], sugar: 3, freeSugar: 0, fluid: 0, fiber: 1.5, unit: 'g', def: 200, src: 'USDA' },
   { id: 'coleslaw', names: ['קולסלאו', 'כרוב במיונז'], per100: [150, 1, 13, 11], sugar: 9, freeSugar: 5, fluid: 0, fiber: 1.5, unit: 'g', def: 100, gout: 'ok', src: 'USDA' },
   { id: 'tomato', names: ['עגבנייה', 'עגבניה', 'עגבניות'], per100: [18, 0.9, 3.9, 0.2], sugar: 2.6, freeSugar: 0, fluid: 0, fiber: 1.2, unit: 'unit', unitGrams: 120, unitLabel: 'יח', def: 1, src: 'USDA' },
+  // שרי היא 15 גרם, עגבנייה רגילה 120. בלי פריט נפרד '15 עגבניות שרי' נספרו כ-1.8 ק"ג עגבניות.
+  { id: 'cherrytomato', names: ['עגבניות שרי', 'עגבנייה שרי', 'עגבניה שרי', 'עגבניות שרי מיובשות'], per100: [18, 0.9, 3.9, 0.2], sugar: 2.6, freeSugar: 0, fluid: 0, fiber: 1.2, unit: 'unit', unitGrams: 15, unitLabel: 'יח', def: 10, gout: 'ok', src: 'USDA' },
+  // 'זית' קצר מ'שמן זית' ולכן הארוך גובר — אין צורך במלכודת כינוי.
+  { id: 'olive', names: ['זיתי קלמטה', 'זיתים קלמטה', 'זיתים ירוקים', 'זיתים שחורים', 'זיתים מגולענים', 'קלמטה', 'זיתים', 'זית'], per100: [150, 1, 4, 15], sugar: 0.5, freeSugar: 0, fluid: 0, fiber: 3.2, unit: 'unit', unitGrams: 5, unitLabel: 'זית', def: 10, gout: 'ok', src: 'הערכה' },
   { id: 'apple', names: ['תפוח עץ', 'תפוח '], per100: [52, 0.3, 14, 0.2], sugar: 10, freeSugar: 0, fluid: 0, fiber: 2.4, unit: 'unit', unitGrams: 180, unitLabel: 'יח', def: 1, src: 'USDA' },
   { id: 'banana', names: ['בננה', 'בננות'], per100: [89, 1.1, 23, 0.3], sugar: 12, freeSugar: 0, fluid: 0, fiber: 2.6, unit: 'unit', unitGrams: 120, unitLabel: 'יח', def: 1, src: 'USDA' },
   { id: 'date', names: ['תמר', 'תמרים'], per100: [282, 2.5, 75, 0.4], sugar: 63, freeSugar: 0, fluid: 0, fiber: 8, unit: 'unit', unitGrams: 8, unitLabel: 'יח', def: 3, src: 'USDA' },

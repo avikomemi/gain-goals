@@ -1708,3 +1708,27 @@ describe('נס קפה בריסטה', () => {
     expect(names('נס קפה')).toEqual(['קפה שחור']);
   });
 });
+
+describe('עגבניות שרי וזיתים', () => {
+  it('שרי נספרת כ-15 גרם, לא כעגבנייה של 120', () => {
+    expect(names('15 עגבניות שרי')).toEqual(['עגבניות שרי']);
+    const kcal = est('15 עגבניות שרי').total.kcal;
+    expect(kcal).toBeGreaterThan(30);
+    expect(kcal).toBeLessThan(50); // לפני התיקון: 324
+  });
+
+  it('עגבנייה רגילה לא נבלעת ע"י שרי', () => {
+    expect(names('עגבנייה')).toEqual(['עגבנייה']);
+    expect(est('עגבנייה').total.kcal).toBe(22); // 120 גרם, מעוגל
+  });
+
+  it('זיתים נכנסו למסד — לא עוד תור "לא ידוע"', () => {
+    expect(names('18 זיתי קלמטה')).toEqual(['זיתי קלמטה']);
+    const q = [{ date: '2026-09-06', text: '18 זיתי קלמטה' }] as never;
+    expect(unknownFoods(q, foods)).toEqual([]);
+  });
+
+  it("'זית' לא חוטף את 'שמן זית' — הארוך גובר", () => {
+    expect(names('כף שמן זית')).toEqual(['שמן זית']);
+  });
+});
