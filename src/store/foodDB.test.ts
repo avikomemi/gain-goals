@@ -1732,3 +1732,38 @@ describe('עגבניות שרי וזיתים', () => {
     expect(names('כף שמן זית')).toEqual(['שמן זית']);
   });
 });
+
+describe('תור המסד 25.12', () => {
+  it("קערת צ'יפס בגרש היא מנה, לא 10 חתיכות", () => {
+    expect(names("קערת צ'יפס")).toEqual(['קערית ציפס']);
+    expect(est("קערת צ'יפס").total.kcal).toBe(est('קערית ציפס').total.kcal);
+  });
+
+  it('"ירקות קלויים" הם ירקות בתנור, לא סלט חי', () => {
+    expect(names('ירקות קלויים')).toEqual(['ירקות בתנור']);
+  });
+
+  it('מלאווח, זום, זעתר, סחלב ומלפפון חמוץ נכנסו', () => {
+    expect(names('150 גרם מלוואח')).toEqual(['מלאווח']);
+    expect(names('2 קעריות זום')).toEqual(['מרק זום']);
+    expect(names('זעתר')).toEqual(['זעתר']);
+    expect(names('מלפפון חמוץ')).toEqual(['מלפפון חמוץ']);
+  });
+
+  it("'סחלב' גובר על 'חלב' — הארוך ראשון", () => {
+    expect(names('סחלב חם')).toEqual(['סחלב']);
+    expect(names('כוס חלב')).toEqual(['חלב']);
+  });
+
+  it('מיץ נספר כסוכר חופשי, ולא כפרי שלם', () => {
+    expect(names('כוס מיץ תפוזים')).toEqual(['מיץ תפוזים']);
+    const e = est('כוס מיץ תפוזים');
+    expect(e.total.freeSugar).toBeGreaterThan(15);
+    expect(names('תפוז')).toEqual(['תפוז']);
+  });
+
+  it('"חביתה משלוש ביצים" סופר שלוש — 34 רשומות ביומן תלויות בזה', () => {
+    expect(est('חביתה משלוש ביצים').total.kcal).toBe(est('שלוש ביצים').total.kcal);
+    expect(est('חביתה משתי ביצים').total.kcal).toBeLessThan(est('חביתה משלוש ביצים').total.kcal);
+  });
+});

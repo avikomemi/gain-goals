@@ -303,6 +303,14 @@ export const SEED_FOODS: FoodItem[] = [
   { id: 'cherrytomato', names: ['עגבניות שרי', 'עגבנייה שרי', 'עגבניה שרי', 'עגבניות שרי מיובשות'], per100: [18, 0.9, 3.9, 0.2], sugar: 2.6, freeSugar: 0, fluid: 0, fiber: 1.2, unit: 'unit', unitGrams: 15, unitLabel: 'יח', def: 10, gout: 'ok', src: 'USDA' },
   // 'זית' קצר מ'שמן זית' ולכן הארוך גובר — אין צורך במלכודת כינוי.
   { id: 'olive', names: ['זיתי קלמטה', 'זיתים קלמטה', 'זיתים ירוקים', 'זיתים שחורים', 'זיתים מגולענים', 'קלמטה', 'זיתים', 'זית'], per100: [150, 1, 4, 15], sugar: 0.5, freeSugar: 0, fluid: 0, fiber: 3.2, unit: 'unit', unitGrams: 5, unitLabel: 'זית', def: 10, gout: 'ok', src: 'הערכה' },
+  // תור המסד 25.12: מאכלים שהופיעו ביומן ולא היו קיימים.
+  { id: 'malawach', names: ['מלאווח', 'מלוואח', 'מלווח'], per100: [400, 6, 40, 24], sugar: 1, freeSugar: 0.5, fluid: 0, fiber: 1.5, unit: 'g', def: 100, gout: 'ok', src: 'הערכה' },
+  { id: 'zoom', names: ['מרק זום', 'קערית זום', 'קערת זום', 'זום'], per100: [70, 5, 5, 3.5], sugar: 1, freeSugar: 0, fluid: 85, fiber: 0.8, unit: 'unit', unitGrams: 300, unitLabel: 'קערה', def: 1, gout: 'high', src: 'הערכה' },
+  { id: 'zaatar', names: ['זעתר', 'זעטר'], per100: [300, 10, 30, 15], sugar: 1, freeSugar: 0, fluid: 0, fiber: 15, unit: 'unit', unitGrams: 5, unitLabel: 'כף', def: 1, gout: 'ok', src: 'הערכה' },
+  { id: 'sahlab', names: ['סחלב', 'סחלאב'], per100: [100, 3, 15, 3], sugar: 12, freeSugar: 11, fluid: 85, fiber: 0.5, unit: 'unit', unitGrams: 250, unitLabel: 'כוס', def: 1, gout: 'ok', src: 'הערכה' },
+  // מיץ = סוכר חופשי לפי WHO, גם סחוט. בלי דגל פורינים — פרוקטוז הוא מנגנון אחר.
+  { id: 'orangejuice', names: ['מיץ תפוזים', 'מיץ תפוז', 'מיץ סחוט', 'מיץ'], per100: [45, 0.7, 10.4, 0.2], sugar: 8.4, freeSugar: 8.4, fluid: 100, fiber: 0.2, unit: 'unit', unitGrams: 240, unitLabel: 'כוס', def: 1, src: 'USDA' },
+  { id: 'pickle', names: ['מלפפון חמוץ', 'מלפפונים חמוצים', 'חמוצים'], per100: [12, 0.5, 2.3, 0.2], sugar: 1.1, freeSugar: 0, fluid: 0, fiber: 0.8, unit: 'g', def: 100, gout: 'ok', src: 'USDA' },
   { id: 'apple', names: ['תפוח עץ', 'תפוח '], per100: [52, 0.3, 14, 0.2], sugar: 10, freeSugar: 0, fluid: 0, fiber: 2.4, unit: 'unit', unitGrams: 180, unitLabel: 'יח', def: 1, src: 'USDA' },
   { id: 'banana', names: ['בננה', 'בננות'], per100: [89, 1.1, 23, 0.3], sugar: 12, freeSugar: 0, fluid: 0, fiber: 2.6, unit: 'unit', unitGrams: 120, unitLabel: 'יח', def: 1, src: 'USDA' },
   { id: 'date', names: ['תמר', 'תמרים'], per100: [282, 2.5, 75, 0.4], sugar: 63, freeSugar: 0, fluid: 0, fiber: 8, unit: 'unit', unitGrams: 8, unitLabel: 'יח', def: 3, src: 'USDA' },
@@ -375,7 +383,7 @@ export const SEED_FOODS: FoodItem[] = [
   { id: 'laffa', names: ['פיתת לאפה', 'לאפה'], per100: [270, 8, 53, 2.5], sugar: 4, freeSugar: 2, fluid: 0, fiber: 2.5, unit: 'unit', unitGrams: 100, unitLabel: 'לאפה', def: 1, src: 'הערכה' },
   // "קערית ציפס" נספרה כ-10 יחידות = 70 גר'. קערה במסעדה היא מנה, לא חופן.
   // מחלקת השגיאה השלישית שוב: המאכל נכון, הכמות שקרה, ואף תור לא רואה.
-  { id: 'friesbowl', names: ['קערית ציפס', "קערית צ'יפס", 'מנת ציפס', "מנת צ'יפס", 'קערת ציפס'], per100: [312, 3.4, 41, 15], sugar: 0.3, freeSugar: 0, fluid: 0, fiber: 3.8, unit: 'unit', unitGrams: 150, unitLabel: 'מנה', def: 1, gout: 'ok', src: 'הערכה' },
+  { id: 'friesbowl', names: ['קערית ציפס', "קערית צ'יפס", 'מנת ציפס', "מנת צ'יפס", 'קערת ציפס', "קערת צ'יפס", 'קערת צ׳יפס'], per100: [312, 3.4, 41, 15], sugar: 0.3, freeSugar: 0, fluid: 0, fiber: 3.8, unit: 'unit', unitGrams: 150, unitLabel: 'מנה', def: 1, gout: 'ok', src: 'הערכה' },
   { id: 'fries', names: ["צ'יפס", 'צ׳יפס', 'ציפס'], per100: [312, 3.4, 41, 15], sugar: 0.3, freeSugar: 0, fluid: 0, fiber: 3.8, unit: 'unit', unitGrams: 7, unitLabel: 'יח', def: 10, src: 'USDA' },
   { id: 'plov', names: ['פלאוו', 'פלאו', 'פלוב', 'פילאף'], per100: [200, 6, 26, 8], sugar: 3, freeSugar: 1, fluid: 0, fiber: 2, unit: 'g', def: 200, gout: 'high', src: 'הערכה' },
   { id: 'dushpara', names: ['דושפרה', 'דושפרא', 'דושברה', 'דושפארה'], per100: [250, 10, 22, 14], sugar: 2, freeSugar: 0, fluid: 0, fiber: 1.5, unit: 'unit', unitGrams: 60, unitLabel: 'יח', def: 1, gout: 'high', src: 'הערכה' },
@@ -397,7 +405,7 @@ export const SEED_FOODS: FoodItem[] = [
   { id: 'vegsteam', names: ['ירקות שורש מאודים', 'ירקות שורש', 'ירקות מאודים', 'ירקות מבושלים', 'ירקות בסיר'], per100: [55, 1.5, 12, 0.2], sugar: 4.5, freeSugar: 0, fluid: 0, fiber: 2.5, unit: 'g', def: 200, gout: 'ok', src: 'USDA' },
   // תירס גמדי הוא ירק, לא פחמימה: 9 גרם ליחידה, 26 קק"ל ל-100.
   { id: 'babycorn', names: ['תירס גמדי', 'תירסים גמדיים'], per100: [26, 2.1, 5.2, 0.2], sugar: 2.7, freeSugar: 0, fluid: 0, fiber: 1.4, unit: 'unit', unitGrams: 9, unitLabel: 'יח', def: 4, gout: 'ok', src: 'USDA' },
-  { id: 'vegroast', names: ['ירקות בתנור', 'ירקות אפויים', 'ירקות צלויים', 'ירקות בגריל', 'קישואים בתנור', 'קישוא בתנור', 'קישואים אפויים', 'קישוא אפוי', 'כרוב בתנור', 'כרוב אפוי', 'כרוב צלוי', 'חציל בתנור', 'חציל אפוי'], per100: [95, 2, 11, 5], sugar: 4, freeSugar: 0, fluid: 0, fiber: 3, unit: 'g', def: 200, gout: 'ok', src: 'הערכה' },
+  { id: 'vegroast', names: ['ירקות בתנור', 'ירקות אפויים', 'ירקות צלויים', 'ירקות קלויים', 'ירקות בגריל', 'קישואים בתנור', 'קישוא בתנור', 'קישואים אפויים', 'קישוא אפוי', 'כרוב בתנור', 'כרוב אפוי', 'כרוב צלוי', 'חציל בתנור', 'חציל אפוי'], per100: [95, 2, 11, 5], sugar: 4, freeSugar: 0, fluid: 0, fiber: 3, unit: 'g', def: 200, gout: 'ok', src: 'הערכה' },
 
   // ---- חטיפים / שתייה ----
   { id: 'bamba', names: ['במבה', 'במבות'], per100: [530, 13, 49, 33], sugar: 5, freeSugar: 3, fluid: 0, fiber: 4, unit: 'g', def: 50, src: 'תווית' },
