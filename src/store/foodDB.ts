@@ -203,6 +203,11 @@ export const SEED_FOODS: FoodItem[] = [
   // 9.3 סיבים · 210 מ"ג נתרן. יחידה = 7.6 ג' (29 קק"ל) — כמעט הכל אוויר.
   { id: 'ricecake', names: ['פריכיות', 'פריכית'], per100: [383, 13.4, 70, 3.4], sugar: 1, freeSugar: 0, fluid: 0, fiber: 3, unit: 'unit', unitGrams: 7.6, unitLabel: 'יח', def: 3, gout: 'ok', src: 'תווית' },
   { id: 'cracker', names: ['קרקר', 'קרקרים', 'קרוקר'], per100: [396, 11.5, 67.1, 6.7], sugar: 4, freeSugar: 2, fluid: 0, fiber: 3, unit: 'unit', unitGrams: 9.6, unitLabel: 'יח', def: 3, gout: 'ok', src: 'תווית' },
+  // אנג'ל כוסמין וחיטה מלאה, כיכר 750 גר' — תווית, 25.12. רזה מהלחם הגנרי:
+  // 228 במקום 247, סיבים 6.2 במקום 4, ו"ללא תוספת סוכר" ולכן freeSugar אפס.
+  // משקל הפרוסה 50 גר' הוא הנחה (הכיכר 750 גר', ~15 פרוסות) עד שנספור.
+  // 'כוסמין וחיטה מלאה' לא נכנס ככינוי: ו' החיבור היא מפריד, והכינוי היה מת.
+  { id: 'speltbread', names: ['פרוסת לחם כוסמין', 'לחם כוסמין', "לחם אנג'ל", 'לחם אנגל'], per100: [228, 11.9, 37.8, 1.9], sugar: 1.6, freeSugar: 0, fluid: 0, fiber: 6.2, unit: 'unit', unitGrams: 50, unitLabel: 'פרוסה', def: 2, gout: 'ok', src: 'תווית' },
   { id: 'bread', names: ['פרוסת לחם', 'לחם מלא', 'לחם', 'מחמצת', 'פרוסה'], per100: [247, 13, 41, 3.4], sugar: 5, freeSugar: 3, fluid: 0, fiber: 4, unit: 'unit', unitGrams: 30, unitLabel: 'פרוסה', def: 2, src: 'USDA' },
   { id: 'homebread', names: ['לחם ביתי'], per100: [265, 8, 49, 3.5], sugar: 4, freeSugar: 2, fluid: 0, fiber: 2.5, unit: 'unit', unitGrams: 85, unitLabel: 'פרוסה', def: 2, src: 'תווית' },
   { id: 'challah', names: ['חלה', 'בריוש'], per100: [290, 9, 50, 5.5], sugar: 9, freeSugar: 7, fluid: 0, fiber: 2, unit: 'unit', unitGrams: 40, unitLabel: 'פרוסה', def: 2, src: 'USDA' },
